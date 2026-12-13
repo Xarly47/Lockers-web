@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lockers</title>
+<meta name="claude:search" content="Web de presentación de Lockers, un bloqueo educativo para Android: mientras los niños de Primaria usan el móvil, la pantalla se bloquea cada cierto tiempo con un reto de su curso y solo pueden seguir al resolverlo. Explica cómo funciona, qué aprenden, los mundos y mascotas, la zona de padres, la privacidad, el precio y las preguntas frecuentes. Estilo de web de producto infantil, con cielo, césped y personajes ilustrados.">
+<meta name="description" content="Lockers: bloqueo educativo para Android. El móvil se bloquea con retos de su curso y tu hijo solo sigue jugando cuando los resuelve. Para Primaria (1.º a 6.º). Sin anuncios y sin recoger datos.">
+<link rel="icon" href="img/icono.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+/* VOICE occasion: a children's product site that parents trust; bright, tidy, honest
+   IDEA the toy box of the app itself: its sky, its grass island and its Lockers, set out like the back of a well-made box
+   PICTURE the phone showing the child's home screen, standing on a grass hill with three Lockers around it
+   COLOUR sky #8fdcff, grass #7cc95b, brand violet #5b3fe0 for buttons and ink accents, sun #ffc93c, ink #221b3a on white
+   TYPE Fredoka (the app's own rounded display face) + Nunito
+   LAYOUT laptop: title and phone side by side over the hill; phone: title, phone, buttons stacked */
+:root{color-scheme:light;--sky:#8fdcff;--sky2:#c9eeff;--grass:#7cc95b;--grass2:#5aaa3d;--brand:#5b3fe0;--brand2:#4a2fd0;--tint:#efeaff;--sun:#ffc93c;--ink:#221b3a;--soft:#5e5780;--line:#e6e1f5;--bg:#ffffff;--night:#120a33}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:var(--brand)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,8vw,104px)}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--soft);max-width:60ch}
+.phone{background:#15102b;border-radius:34px;padding:9px;box-shadow:0 24px 60px rgba(34,27,58,.22)}
+.phone img{border-radius:26px;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 26px Fredoka,sans-serif}
+.logo img{width:40px;height:40px;border-radius:11px}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{color:var(--ink);text-decoration:none;font-weight:800;font-size:16px}
+.nav a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:800 17px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn-main{background:var(--brand);color:#fff;box-shadow:0 5px 0 var(--brand2)}
+.btn-main:hover{transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.top .btn{min-height:42px;font-size:15px;padding:0 18px}
+@media(max-width:860px){.nav{display:none}.top .btn{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img width="160" height="160" src="img/icono.webp" alt="">Lockers</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#aprende">Qué aprende</a>
+      <a href="#mundos">Mundos</a>
+      <a href="#padres">Padres</a>
+      <a href="#precio">Precio</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-main" href="#precio">Próximamente en Android</a>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 72%);overflow:hidden;padding-top:clamp(40px,6vw,72px)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,62px)}
+.hero .lead{color:#2c3f63;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.85);border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stage{position:relative;justify-self:center;width:min(100%,430px);padding-bottom:70px}
+.stage .phone{width:min(60%,236px);margin:0 auto;position:relative;z-index:2}
+.stage .pal{position:absolute;z-index:3;filter:drop-shadow(0 8px 6px rgba(34,27,58,.18))}
+.pal.uni{width:31%;left:-2%;bottom:24px}
+.pal.dino{width:33%;right:-4%;bottom:20px}
+.pal.wolf{width:20%;right:6%;top:6%;z-index:1;opacity:.95}
+.hill{position:absolute;left:-10%;right:-10%;bottom:0;height:150px;z-index:1}
+.hill svg{width:100%;height:100%;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:2}.hero .copy{order:1}}
+@media(max-width:600px){.ctas .btn{flex:1 1 100%}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="copy">
+      <h1>El móvil se bloquea hasta que repasa</h1>
+      <p class="lead">Lockers es un bloqueo educativo para Android. Mientras tu hijo usa el móvil o la tablet, cada cierto tiempo la pantalla se bloquea con un reto de su curso: mates, lengua o inglés. Hasta que no lo resuelve, no puede seguir con su vídeo o su juego. Para niños de 1.º a 6.º de Primaria.</p>
+      <ul class="chips">
+        <li>Bloqueo con PIN de padres</li>
+        <li>Sin anuncios</li>
+        <li>No recoge datos</li>
+        <li>Castellano, valencià y català</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-main" href="#como-funciona">Ver cómo funciona</a>
+        <a class="btn btn-ghost" href="#precio">14 días gratis</a>
+      </div>
+    </div>
+    <div class="stage">
+      <img width="245" height="420" class="pal wolf" src="img/cyberwolf-2.webp" alt="">
+      <div class="phone"><img src="img/pantalla-inicio.webp" alt="Pantalla de inicio de Lockers: el perrito Taco sobre su isla, la cuenta atrás hasta el próximo reto y el premio que está consiguiendo" width="560" height="1149"></div>
+      <img width="375" height="420" class="pal uni" src="img/unicorn-1.webp" alt="">
+      <img width="405" height="420" class="pal dino" src="img/dino-1.webp" alt="">
+    </div>
+  </div>
+  <div class="hill" aria-hidden="true">
+    <svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 70 C200 20 380 30 560 60 S920 100 1200 40 L1200 150 L0 150Z" fill="#9fdc7d"/><path d="M0 105 C240 70 470 80 700 100 S1020 120 1200 85 L1200 150 L0 150Z" fill="var(--grass)"/></svg>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.step{background:var(--tint);border-radius:28px;padding:26px 26px 0;display:flex;flex-direction:column;overflow:hidden}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:600 21px Fredoka,sans-serif}
+.step h3{margin-top:16px}
+.step p{color:var(--soft);margin-top:8px}
+.step .phone{width:72%;margin:26px auto -60px;border-radius:30px 30px 0 0}
+.step .phone img{border-radius:22px 22px 0 0}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;padding:22px}.step .phone{grid-row:1/span 4;grid-column:2;width:100%;margin:0 0 -40px}}
+@media(max-width:480px){.step{grid-template-columns:minmax(0,1fr) 110px}}
+</style>
+<section class="band" id="como-funciona">
+  <div class="wrap">
+    <h2>Cómo funciona</h2>
+    <p class="lead" style="margin-top:14px">Tú lo configuras una vez. Después, Lockers bloquea el móvil cada cierto tiempo mientras tu hijo lo usa, y solo lo libera cuando repasa.</p>
+    <div class="steps">
+      <article class="step">
+        <span class="n">1</span>
+        <h3>Lo configuras en dos minutos</h3>
+        <p>Eliges su curso, cada cuántos minutos sale un reto y en qué horario. Si quieres, solo mientras usa ciertas apps, como YouTube o sus juegos.</p>
+        <div class="phone"><img width="560" height="1149" src="img/pantalla-clase.webp" alt="Zona de padres: curso, materias y temas que dan en clase" loading="lazy"></div>
+      </article>
+      <article class="step">
+        <span class="n">2</span>
+        <h3>La pantalla se bloquea con un reto</h3>
+        <p>En mitad del vídeo o del juego, Lockers lo pausa y bloquea la pantalla. Para seguir, tiene que resolver un reto corto. El teléfono y los mensajes siguen a mano, y Lockers se aparta si hay una llamada.</p>
+        <div class="phone"><img width="560" height="1213" src="img/pantalla-cortina.webp" alt="Pantalla de bloqueo de Lockers encima de otra app, con el botón Empezar el reto" loading="lazy"></div>
+      </article>
+      <article class="step">
+        <span class="n">3</span>
+        <h3>Lo resuelve, se desbloquea y su Locker crece</h3>
+        <p>Vuelve a lo que estaba haciendo hasta el siguiente bloqueo. Por el camino gana estrellas, sube de nivel y su mascota evoluciona, y con las estrellas consigue los premios que elegís en casa.</p>
+        <div class="phone"><img width="560" height="1149" src="img/pantalla-evoluciona.webp" alt="Pantalla de reto superado: nivel 7, una estrella ganada y el premio cada vez más cerca" loading="lazy"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.learn{background:#fff8e1}
+.learn .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:start}
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.subj{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 2px 0 #f1e2b4}
+.subj h3{font-size:20px}
+.subj p{color:var(--soft);font-size:16px;margin-top:6px}
+.subj .tag{display:inline-block;margin-top:10px;font-weight:800;font-size:13px;color:var(--brand);background:var(--tint);border-radius:999px;padding:3px 10px}
+.pluses{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.pluses li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.pluses li::before{content:"";width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--grass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z' fill='white'/%3E%3C/svg%3E") center/16px no-repeat}
+.learn .phone{width:min(240px,70%);margin-top:30px}
+@media(max-width:900px){.learn .wrap{grid-template-columns:minmax(0,1fr)}.learn .phone{display:none}}
+@media(max-width:520px){.subjects{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band learn" id="aprende">
+  <div class="wrap">
+    <div>
+      <h2>Lo que toca en su curso, en retos de un minuto</h2>
+      <p class="lead" style="margin-top:14px">Ejercicios de 1.º a 6.º de Primaria pensados para repasar, no para sustituir los deberes.</p>
+      <ul class="pluses">
+        <li><span><b>Se adapta a su nivel.</b> Si acierta, sube; si falla, repasa lo anterior.</span></li>
+        <li><span><b>Repasa lo que dan en clase.</b> Marcas el tema del trimestre y los retos van de eso.</span></li>
+        <li><span><b>Puedes añadir sus deberes.</b> Las tablas o las cuentas que le han mandado, en sus retos.</span></li>
+        <li><span><b>Se puede escuchar.</b> Las preguntas se leen en voz alta para los que aún leen despacio.</span></li>
+      </ul>
+      <div class="phone"><img width="560" height="1149" src="img/pantalla-reto.webp" alt="Reto de la tabla del 7 con el teclado de números y la unicornio Luna" loading="lazy"></div>
+    </div>
+    <div class="subjects">
+      <article class="subj"><h3>Matemáticas</h3><p>Tablas, sumas, restas, multiplicaciones y divisiones, también en columna. Medidas, tiempo y dinero.</p><span class="tag">Geometría con dibujos</span></article>
+      <article class="subj"><h3>Lengua castellana</h3><p>Sílabas, sinónimos y contrarios, b o v, g o j, la h, tildes, tipos de palabras y tiempos verbales.</p></article>
+      <article class="subj"><h3>Valencià</h3><p>Síl·labes, sinònims, ortografia, la ela geminada, accents i temps verbals.</p></article>
+      <article class="subj"><h3>Inglés</h3><p>Colores, números, animales, comida, el cuerpo, los días y los meses. En los últimos cursos, «to be», pasados y comparativos.</p></article>
+      <article class="subj"><h3>Ciencias</h3><p>Los sentidos, animales y plantas, el agua, el cuerpo humano, el sistema solar, la Comunitat Valenciana, España y Europa.</p></article>
+      <article class="subj"><h3>Y en tres idiomas</h3><p>La app entera en castellano, valencià o català. Cada familia elige la suya.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.worlds-kids{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px}
+.world{border-radius:24px;padding:18px 12px 14px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.world img{height:132px;width:auto;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(34,27,58,.15))}
+.world b{font:600 21px Fredoka,sans-serif;margin-top:10px}
+.world span{font-size:15px;color:#3d3560;font-weight:700}
+.w-dogs{background:#d7f1ff}.w-cats{background:#ffeedd}.w-uni{background:#ffe3f2}.w-dino{background:#e3f6d2}.w-space{background:#e6e1ff}.w-heroes{background:#ffe1dd}
+.cyber{margin-top:22px;border-radius:28px;background:radial-gradient(120% 140% at 80% 0%,#3a1d8a 0%,var(--night) 60%);color:#fff;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:30px 34px;overflow:hidden}
+.cyber h3{font-size:28px}
+.cyber p{color:#cfc6ff;margin-top:8px}
+.cyber .squad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.cyber .squad figure{margin:0;text-align:center}
+.cyber .squad img{height:150px;width:auto;margin:0 auto;object-fit:contain;filter:drop-shadow(0 0 14px rgba(0,229,255,.35))}
+.cyber figcaption{font-weight:800;font-size:14px;color:#9ff3ff;margin-top:6px}
+@media(max-width:960px){.worlds-kids{grid-template-columns:repeat(3,minmax(0,1fr))}.cyber{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.worlds-kids{grid-template-columns:repeat(2,minmax(0,1fr))}.world img{height:104px}.cyber{padding:24px 20px}.cyber .squad img{height:96px}}
+</style>
+<section class="band" id="mundos">
+  <div class="wrap">
+    <h2>Cada niño elige su Locker</h2>
+    <p class="lead" style="margin-top:14px">Su compañero de retos. Con cada reto superado gana estrellas, y su Locker evoluciona en cuatro etapas. Cada mundo guarda su propio nivel.</p>
+    <div class="worlds-kids">
+      <div class="world w-dogs"><img width="420" height="316" src="img/dogs-2.webp" alt="Taco, el perrito" loading="lazy"><b>Taco</b><span>Perritos</span></div>
+      <div class="world w-uni"><img width="375" height="420" src="img/unicorn-1.webp" alt="Luna, la unicornio" loading="lazy"><b>Luna</b><span>Unicornios</span></div>
+      <div class="world w-cats"><img width="338" height="420" src="img/cats-1.webp" alt="Misi, la gatita" loading="lazy"><b>Misi</b><span>Gatitos</span></div>
+      <div class="world w-dino"><img width="405" height="420" src="img/dino-1.webp" alt="Rex, el dinosaurio" loading="lazy"><b>Rex</b><span>Dinosaurios</span></div>
+      <div class="world w-space"><img width="272" height="420" src="img/space-1.webp" alt="Cosmo, el extraterrestre" loading="lazy"><b>Cosmo</b><span>Espacio</span></div>
+      <div class="world w-heroes"><img width="324" height="420" src="img/heroes-2.webp" alt="Rayo, el robot superhéroe" loading="lazy"><b>Rayo</b><span>Superhéroes</span></div>
+    </div>
+    <div class="cyber">
+      <div>
+        <h3>Mundos cíber, para los mayores</h3>
+        <p>Para los de 5.º y 6.º que ya no quieren perritos: una ciudad de neón, botones con estilo gamer y cuatro Lockers futuristas.</p>
+      </div>
+      <div class="squad">
+        <figure><img width="245" height="420" src="img/cyberwolf-2.webp" alt="Kai, el lobo cíber" loading="lazy"><figcaption>Kai</figcaption></figure>
+        <figure><img width="380" height="420" src="img/cyberhawk-2.webp" alt="Zed, el halcón cíber" loading="lazy"><figcaption>Zed</figcaption></figure>
+        <figure><img width="341" height="420" src="img/cyberpanda-2.webp" alt="Bao, el panda cíber" loading="lazy"><figcaption>Bao</figcaption></figure>
+        <figure><img width="235" height="420" src="img/cyberlynx-2.webp" alt="Nyx, el lince cíber" loading="lazy"><figcaption>Nyx</figcaption></figure>
+      </div>
+    </div>
+      </div>
+</section>
+
+<style>
+.parents{background:var(--tint)}
+.parents .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.parents .phone{width:min(300px,100%);justify-self:center}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:30px}
+.feat h3{font-size:19px}
+.feat p{color:var(--soft);font-size:16px;margin-top:5px}
+@media(max-width:900px){.parents .wrap{grid-template-columns:minmax(0,1fr)}.parents .phone{order:2;width:min(260px,70%)}}
+@media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band parents" id="padres">
+  <div class="wrap">
+    <div class="phone"><img width="560" height="1149" src="img/pantalla-padres.webp" alt="Inicio de la zona de padres: modo niño activado, retos de hoy, veces que dejó el móvil e historial del día" loading="lazy"></div>
+    <div>
+      <h2>Tú decides cuándo, y ves cómo va</h2>
+      <p class="lead" style="margin-top:14px">La zona de padres está protegida con un PIN que solo sabes tú.</p>
+      <div class="feats">
+        <div class="feat"><h3>Horario y frecuencia</h3><p>Cada cuántos minutos se bloquea y entre qué horas. Fuera de ese horario, el móvil va libre.</p></div>
+        <div class="feat"><h3>Solo con ciertas apps</h3><p>Bloqueos con cualquier app, o solo con las que tú elijas: YouTube, sus juegos…</p></div>
+        <div class="feat"><h3>Tiempo libre</h3><p>¿Ha hecho los deberes? Dale un rato sin bloqueos con un toque.</p></div>
+        <div class="feat"><h3>Historial por días</h3><p>Retos, aciertos, avisos si intenta cerrar la app y las veces que prefirió dejar el móvil.</p></div>
+        <div class="feat"><h3>Premios de verdad</h3><p>Ir al cine, elegir la cena… Los ponéis vosotros y los consigue con sus estrellas.</p></div>
+        <div class="feat"><h3>Varios hijos</h3><p>Cada uno con su curso, su mundo y su progreso, en el mismo móvil.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.privacy{background:var(--night);color:#fff}
+.privacy .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.privacy .lead{color:#cfc6ff;margin-top:16px}
+.privacy ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.privacy li{background:rgba(255,255,255,.07);border-radius:18px;padding:16px 18px}
+.privacy li b{display:block;font-size:18px}
+.privacy li span{color:#cfc6ff;font-size:16px}
+.privacy a{color:#b9a9ff;font-weight:800}
+@media(max-width:860px){.privacy .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band privacy" id="privacidad">
+  <div class="wrap">
+    <div>
+      <h2>Todo se queda en su móvil</h2>
+      <p class="lead">Lockers no tiene permiso para usar internet: lo que hace tu hijo no puede salir del teléfono. Ni nosotros lo vemos.</p>
+      <p style="margin-top:20px"><a href="privacidad.html">Leer la política de privacidad</a></p>
+    </div>
+    <ul>
+      <li><b>Sin cuentas ni registro</b><span>No pedimos correo, nombre real ni fotos. Basta un apodo.</span></li>
+      <li><b>Sin anuncios ni seguimiento</b><span>No hay publicidad, analíticas ni compras dentro de la zona del niño.</span></li>
+      <li><b>Lo borras cuando quieras</b><span>Desde los ajustes o desinstalando la app.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:760px;margin:40px auto 0}
+.plan{border-radius:28px;padding:30px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);position:relative}
+.plan.best{box-shadow:inset 0 0 0 3px var(--brand)}
+.plan .name{font-weight:800;color:var(--soft)}
+.plan .price{font:600 clamp(44px,6vw,56px)/1 Fredoka,sans-serif;margin-top:10px;white-space:nowrap}
+.plan .price small{font:800 18px Nunito,sans-serif;color:var(--soft)}
+.plan p{color:var(--soft);margin-top:12px;font-size:16px}
+.plan .badge{position:absolute;top:-14px;right:24px;background:var(--sun);color:var(--ink);font-weight:900;font-size:14px;border-radius:999px;padding:5px 12px}
+.trial{text-align:center;margin-top:26px;font-weight:800}
+.trial span{display:block;font-weight:600;color:var(--soft);font-size:15px;margin-top:4px}
+.price-band{text-align:center}
+.price-band .lead{margin:14px auto 0}
+@media(max-width:620px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band price-band" id="precio">
+  <div class="wrap">
+    <h2>Pruébala gratis 14 días</h2>
+    <p class="lead">Con todo incluido y sin pagar nada. Después, Lockers Premium:</p>
+    <div class="plans">
+      <div class="plan"><div class="name">Mensual</div><div class="price">2,99 € <small>/ mes</small></div><p>Para probar con calma. Se cancela cuando quieras.</p></div>
+      <div class="plan best"><span class="badge">Ahorras un 30 %</span><div class="name">Anual</div><div class="price">24,99 € <small>/ año</small></div><p>Todo el curso por poco más de 2 € al mes.</p></div>
+    </div>
+    <p class="trial">Lockers llegará muy pronto a Google Play.<span>Para móviles y tablets Android 7 o superior. El pago y la cancelación se hacen desde Google Play.</span></p>
+  </div>
+</section>
+
+<style>
+.faq{background:#f3fbff}
+.faq .wrap{max-width:860px}
+.faq details{background:#fff;border-radius:18px;margin-top:12px;box-shadow:0 2px 0 #dcefff}
+.faq summary{list-style:none;cursor:pointer;padding:18px 54px 18px 22px;font-weight:800;font-size:18px;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font:600 26px Fredoka,sans-serif;color:var(--brand)}
+.faq details[open] summary::after{content:"–"}
+.faq summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:18px}
+.faq details p{padding:0 22px 20px;color:var(--soft)}
+</style>
+<section class="band faq" id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <details open><summary>¿Para qué edades es?</summary><p>Para niños de Primaria, de 6 a 12 años. Los ejercicios van de 1.º a 6.º y se adaptan a su nivel.</p></details>
+    <details><summary>¿Funciona en iPhone?</summary><p>De momento no: Lockers es para móviles y tablets Android 7 o superior.</p></details>
+    <details><summary>¿Necesita internet?</summary><p>No. Funciona sin conexión y, de hecho, no tiene permiso para usar internet.</p></details>
+    <details><summary>¿Y si intenta saltarse los retos?</summary><p>La zona de padres pide un PIN y el historial te avisa si intenta cerrar la app. Si quieres, también puedes impedir que la desinstale sin que lo sepas.</p></details>
+    <details><summary>¿Puede llamar o contestar mensajes?</summary><p>Sí. El teléfono y los mensajes siguen disponibles durante el reto, y si recibe una llamada Lockers se aparta para que pueda contestar.</p></details>
+    <details><summary>¿Cuánto dura un reto?</summary><p>Alrededor de un minuto: unas pocas preguntas cortas. Tú decides cada cuánto se bloquea el móvil.</p></details>
+    <details><summary>¿Cómo os escribo?</summary><p>Escríbenos a <b class="mail">xarlylockers@gmail.com</b> con cualquier duda o sugerencia. Leemos todos los correos.</p></details>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--grass2);color:#fff;padding-block:42px;padding-bottom:calc(42px + env(safe-area-inset-bottom,0px))}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.foot .logo{color:#fff}
+.foot p{font-size:15px;opacity:.95}
+.foot a{color:#fff;font-weight:800}
+.foot nav{display:flex;flex-wrap:wrap;gap:18px}
+.mail{user-select:all;overflow-wrap:anywhere}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img width="160" height="160" src="img/icono.webp" alt="">Lockers</a>
+    <nav aria-label="Pie de página"><a href="#como-funciona">Cómo funciona</a><a href="#precio">Precio</a><a href="privacidad.html">Privacidad</a></nav>
+    <p>Contacto: <b class="mail">xarlylockers@gmail.com</b><br>© 2026 Lockers · Hecho en Novelda (Alicante)</p>
+  </div>
+</footer>
+
+</body>
+</html>
